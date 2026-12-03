@@ -57,7 +57,7 @@ def collect(artifacts: Path, tag: str):
 
 def build_block(found: dict[str, str], unknown: list[str]) -> str:
     # 只列文件名不给直链，下载走页面底部 Assets
-    lines = ["<details>", "<summary>下载哪个包？</summary>", ""]
+    lines = ["<details>", "**此仓库使用仓库持有者个人签名，并有少量额外更改，方便本地调试时使用，无法覆盖原版，不建议他人使用**", "<summary>下载哪个包？</summary>", ""]
     lines += ["| 安装包 | 适用设备 |", "| --- | --- |"]
     lines += [f"| `{name}` | {note} |" for label, note in PACKAGES if (name := found.get(label))]
     lines += [f"| `{name}` | 未登记的安装包 |" for name in unknown]
